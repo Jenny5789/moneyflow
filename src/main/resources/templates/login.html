@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('로그인')}"></head>
+<body>
+<div class="center-page">
+    <form id="loginForm" class="auth-card">
+        <div class="logo">MoneyFlow</div>
+        <p class="tagline">스마트한 개인 소비·예산 관리 가계부</p>
+
+        <div class="form-row">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" required placeholder="user@example.com">
+        </div>
+        <div class="form-row">
+            <label for="password">비밀번호</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+        <p id="error" class="error-text"></p>
+
+        <button id="submitBtn" class="btn btn-primary" type="submit">로그인</button>
+        <p class="switch">계정이 없으신가요? <a th:href="@{/signup}">회원가입</a></p>
+        <p class="muted">데모 계정: demo@moneyflow.com / password1234</p>
+    </form>
+</div>
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>

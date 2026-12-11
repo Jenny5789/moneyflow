@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('거래 내역')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<div class="app">
+  <nav th:replace="~{fragments/layout :: sidebar('transactions')}"></nav>
+  <main class="content">
+    <div class="page-title"><h2>거래 내역</h2></div>
+
+    <div class="card">
+      <!-- 검색 필터 -->
+      <div class="filters">
+        <div class="seg inline" id="typeFilter">
+          <button class="btn btn-sm active" type="button" data-type="">전체</button>
+          <button class="btn btn-sm" type="button" data-type="INCOME">수입</button>
+          <button class="btn btn-sm" type="button" data-type="EXPENSE">지출</button>
+        </div>
+        <select id="categoryFilter">
+          <option value="">전체 카테고리</option>
+        </select>
+        <select id="paymentFilter">
+          <option value="">전체 결제수단</option>
+        </select>
+        <input id="keywordFilter" placeholder="메모 검색">
+      </div>
+
+      <!-- 날짜별 목록 + 페이지 버튼 -->
+      <div id="txList"></div>
+      <div id="pager" class="pager"></div>
+    </div>
+  </main>
+</div>
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+<script th:src="@{/js/transactions.js}"></script>
+</body>
+</html>

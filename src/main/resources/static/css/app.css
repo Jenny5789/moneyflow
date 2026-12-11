@@ -1,0 +1,161 @@
+/* ============================================================
+   MoneyFlow 공통 스타일
+   (실습의 핵심은 Java 코드라서, CSS는 한 파일에 모아 두었어요)
+   ============================================================ */
+:root {
+    --ink: #15233b;
+    --paper: #f7f6f1;
+    --card: #ffffff;
+    --line: #dde2dd;
+    --accent: #0e7c66;
+    --accent-soft: #d6ece4;
+    --soft: #4a5568;
+    --muted: #6b7280;
+    --income: #2563c9;
+    --expense: #c9372f;
+    --warn: #e8912f;
+    --warn-soft: #fce6cf;
+    --over-soft: #fbe4e1;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+h1, h2, h3 { margin: 0 0 12px; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.income { color: var(--income); }
+.expense { color: var(--expense); }
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+    display: flex; align-items: center; gap: 16px;
+    height: 60px; padding: 0 24px;
+    background: var(--ink); color: #fff;
+}
+.topbar .logo { font-size: 20px; font-weight: 800; color: #8fd3bf; }
+.topbar .spacer { flex: 1; }
+.month-nav { display: flex; align-items: center; gap: 8px; }
+.month-nav button {
+    background: transparent; color: #fff; border: 1px solid #4a5d7a;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+.month-nav .label { font-weight: 700; min-width: 110px; text-align: center; }
+.topbar .user { color: #c9d3df; }
+
+/* ---------- 본문 레이아웃 ---------- */
+.app { display: flex; min-height: calc(100vh - 60px); }
+.sidebar {
+    width: 190px; padding: 20px 12px; background: #eef2ee;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar a { padding: 10px 14px; border-radius: 8px; color: var(--soft); }
+.sidebar a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.content { flex: 1; padding: 28px 32px; max-width: 1200px; }
+.page-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+
+/* ---------- 카드, 버튼, 폼 ---------- */
+.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; margin-bottom: 20px;
+}
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.btn {
+    display: inline-block; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: 14px;
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.btn-danger { color: var(--expense); }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+input, select {
+    font: inherit; padding: 8px 10px; border: 1px solid #c9d1cb; border-radius: 8px; background: #fff;
+}
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-row label { font-weight: 700; font-size: 14px; }
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.error-text { color: var(--expense); font-size: 13px; min-height: 18px; }
+
+/* ---------- 로그인 / 시작 화면 ---------- */
+.center-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px; }
+.auth-card .logo { font-size: 28px; font-weight: 900; color: var(--accent); text-align: center; }
+.auth-card .tagline { text-align: center; color: var(--muted); margin: 6px 0 24px; }
+.auth-card .btn { width: 100%; padding: 12px; }
+.auth-card .switch { text-align: center; margin-top: 16px; color: var(--muted); }
+.check-list li { margin: 6px 0; }
+
+/* ---------- 요약 카드 / 예산 막대 ---------- */
+.kpi .label { color: var(--muted); font-size: 14px; }
+.kpi .value { font-size: 22px; font-weight: 800; margin-top: 6px; }
+.progress { height: 10px; background: #e3e7e3; border-radius: 5px; overflow: hidden; margin-top: 10px; }
+.progress .bar { height: 100%; background: var(--accent); }
+.progress .bar.WARNING { background: var(--warn); }
+.progress .bar.OVER { background: var(--expense); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.badge.OK { background: var(--accent-soft); color: var(--accent); }
+.badge.WARNING { background: var(--warn-soft); color: #8a4300; }
+.badge.OVER { background: var(--over-soft); color: #8e1f1a; }
+
+/* ---------- 목록 ---------- */
+.list-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid #eef0ee;
+}
+.list-row.clickable { cursor: pointer; }
+.list-row.clickable:hover { background: #f4f7f4; }
+.list-row .grow { flex: 1; }
+.list-row .amount { width: 120px; text-align: right; font-weight: 700; }
+.date-head {
+    display: flex; justify-content: space-between; background: #eff3ef;
+    padding: 8px 12px; border-radius: 8px; margin-top: 14px; font-weight: 700;
+}
+.chip { display: inline-block; padding: 2px 10px; border-radius: 6px; color: #fff; font-size: 13px; font-weight: 700; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+.pager { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+.pager button.active { background: var(--ink); color: #fff; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ---------- 거래 입력 모달 ---------- */
+.modal-bg {
+    position: fixed; inset: 0; background: rgba(21, 35, 59, .5);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.modal { width: 460px; background: #fff; border-radius: 16px; padding: 24px; }
+.modal .tabs { display: flex; margin-bottom: 16px; }
+.modal .tabs button { flex: 1; padding: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.modal .tabs button.active.EXPENSE { background: var(--expense); color: #fff; }
+.modal .tabs button.active.INCOME { background: var(--income); color: #fff; }
+.modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* ---------- 캘린더 ---------- */
+.calendar-wrap { display: flex; gap: 20px; align-items: flex-start; }
+.calendar-wrap > .card:first-child { flex: 1; min-width: 0; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendar .wd { text-align: center; font-weight: 700; color: var(--muted); padding: 6px 0; }
+.calendar .cell {
+    min-height: 80px; background: #fff; border: 1px solid #e1e6e1; border-radius: 8px;
+    padding: 6px; font-size: 12px; cursor: pointer; overflow: hidden;
+}
+.calendar .cell.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
+.calendar .cell.blank { background: transparent; border: none; cursor: default; }
+.calendar .day { color: var(--soft); font-weight: 700; }
+.day-panel { width: 300px; }
+
+/* ---------- 차트 ---------- */
+.chart-box { position: relative; height: 280px; }
+.rank-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eef0ee; }
+.rank-row .grow { flex: 1; }
+
+/* ---------- 알림 메시지 ---------- */
+.toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 10px; z-index: 20;
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo2.mapper.BudgetMapper">
+
+    <select id="findByMonth" resultType="Budget">
+        SELECT id, user_id, budget_month, target_amount
+        FROM budgets
+        WHERE user_id = #{userId} AND budget_month = #{budgetMonth}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO budgets (user_id, budget_month, target_amount)
+        VALUES (#{userId}, #{budgetMonth}, #{targetAmount})
+    </insert>
+
+    <update id="update">
+        UPDATE budgets SET target_amount = #{targetAmount} WHERE id = #{id}
+    </update>
+
+</mapper>

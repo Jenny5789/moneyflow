@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('통계 분석')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<div class="app">
+    <nav th:replace="~{fragments/layout :: sidebar('statistics')}"></nav>
+    <main class="content">
+        <div class="page-title">
+            <h2>통계 분석</h2>
+            <div class="seg inline" id="statTabs">
+                <button class="btn btn-sm active" type="button" data-type="EXPENSE">지출 통계</button>
+                <button class="btn btn-sm" type="button" data-type="INCOME">수입 통계</button>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>카테고리별 비중</h3>
+                <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>카테고리별 순위</h3>
+                <div id="rankList"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>최근 6개월 수입 · 지출</h3>
+            <div class="chart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/charts.js}"></script>
+<script th:src="@{/js/statistics.js}"></script>
+</body>
+</html>

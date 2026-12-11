@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo2.mapper.StatisticsMapper">
+
+    <!--
+        CASE WHEN: 수입이면 금액을, 아니면 0을 더해요 → 한 번의 조회로 수입·지출 합계를 함께 구해요.
+        COALESCE: 거래가 하나도 없어서 SUM 이 NULL 이면 0으로 바꿔요.
+        (dto 패키지의 클래스는 별칭이 없어서 resultType 에 전체 이름을 써요)
+    -->
+    <select id="sumByPeriod" resultType="com.demo2.dto.MonthlyTotal">
+        SELECT COALESCE(SUM(CASE WHEN type = 'INCOME'  THEN amount ELSE 0 END), 0) AS total_income,
+        COALESCE(SUM(CASE WHEN type = 'EXPENSE' THEN amount ELSE 0 END), 0) AS total_expense
+        FROM transactions
+        WHERE user_id = #{userId}
+        AND transaction_date &gt;= #{startDate}
+        AND transaction_date &lt; #{endDate}
+    </select>
+
+    <!-- StatisticsMapper.xml : sumByPeriod 아래에 추가 -->
+    <!-- GROUP BY: 같은 날짜끼리 묶어서 날짜마다 합계를 구해요 (캘린더용) -->
+    <select id="sumByDay" resultType="com.demo2.dto.DailyTotal">
+        SELECT transaction_date,
+        SUM(CASE WHEN type = 'INCOME'  THEN amount ELSE 0 END) AS total_income,
+        SUM(CASE WHEN type = 'EXPENSE' THEN amount ELSE 0 END) AS total_expense
+        FROM transactions
+        WHERE user_id = #{userId}
+        AND transaction_date &gt;= #{startDate}
+        AND transaction_date &lt; #{endDate}
+        GROUP BY transaction_date
+        ORDER BY transaction_date
+    </select>
+
+    <!--
+    카테고리별 합계. 카테고리가 지워진 거래(category_id = NULL)는 COALESCE 로 '미분류'로 묶어요.
+-->
+    <select id="sumByCategory" resultType="com.demo2.dto.CategoryStat">
+        SELECT t.category_id,
+        COALESCE(c.name, '미분류')          AS category_name,
+        COALESCE(c.color_code, '#9CA3AF')   AS color_code,
+        SUM(t.amount)                        AS total_amount
+        FROM transactions t
+        LEFT JOIN categories c ON c.id = t.category_id
+        WHERE t.user_id = #{userId}
+        AND t.type = #{type}
+        AND t.transaction_date &gt;= #{startDate}
+        AND t.transaction_date &lt; #{endDate}
+        GROUP BY t.category_id, c.name, c.color_code
+        ORDER BY total_amount DESC
+    </select>
+
+</mapper>

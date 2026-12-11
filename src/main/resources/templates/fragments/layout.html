@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--
+    여러 화면이 함께 쓰는 조각(fragment) 모음.
+    각 화면에서 th:replace="~{fragments/layout :: 조각이름}" 으로 가져다 써요.
+-->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title} + ' | MoneyFlow'">MoneyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<!-- 상단 바: 월 이동 + 내역 추가 버튼 + 사용자 메뉴 -->
+<header th:fragment="topbar" class="topbar">
+    <a class="logo" th:href="@{/}">MoneyFlow</a>
+    <div class="month-nav">
+        <button type="button" onclick="MF.moveMonth(-1)">‹</button>
+        <span class="label" id="monthLabel"></span>
+        <button type="button" onclick="MF.moveMonth(1)">›</button>
+        <button type="button" onclick="MF.moveMonth(0)">오늘</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary btn-sm" type="button" onclick="openTxModal()">+ 내역 추가</button>
+    <span class="user" th:text="${loginUser.nickname()} + '님'">닉네임</span>
+    <button class="btn btn-sm" type="button" onclick="MF.logout()">로그아웃</button>
+</header>
+
+<!-- layout.html : 완성된 왼쪽 메뉴 -->
+<nav th:fragment="sidebar(active)" class="sidebar">
+    <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">대시보드</a>
+    <a th:href="@{/transactions}" th:classappend="${active == 'transactions'} ? 'active'">거래 내역</a>
+    <a th:href="@{/calendar}" th:classappend="${active == 'calendar'} ? 'active'">캘린더</a>
+    <a th:href="@{/statistics}" th:classappend="${active == 'statistics'} ? 'active'">통계 분석</a>
+    <a th:href="@{/settings}" th:classappend="${active == 'settings'} ? 'active'">설정</a>
+</nav>
+
+<!-- 화면 맨 아래 공통: 거래 등록/수정 창 + 공통 스크립트 -->
+<th:block th:fragment="footer">
+    <div id="txModal" class="modal-bg hidden">
+        <form id="txForm" class="modal">
+            <h3 id="txModalTitle">거래 내역 등록</h3>
+            <div class="tabs" id="txTypeTabs">
+                <button type="button" data-type="EXPENSE">지출</button>
+                <button type="button" data-type="INCOME">수입</button>
+            </div>
+            <div class="form-row">
+                <label for="txAmount">금액 *</label>
+                <input id="txAmount" name="amount" inputmode="numeric" placeholder="0" required>
+            </div>
+            <div class="form-row">
+                <label for="txDate">거래 일자 *</label>
+                <input id="txDate" name="transactionDate" type="date" required>
+            </div>
+            <div class="form-row">
+                <label for="txCategory">카테고리 *</label>
+                <select id="txCategory" name="categoryId" required></select>
+            </div>
+            <div class="form-row">
+                <label for="txPayment">결제수단 *</label>
+                <select id="txPayment" name="paymentMethodId" required></select>
+            </div>
+            <div class="form-row">
+                <label for="txMemo">메모</label>
+                <input id="txMemo" name="memo" maxlength="255" placeholder="예) 점심 김치찌개">
+            </div>
+            <p id="txError" class="error-text"></p>
+            <div class="actions">
+                <button type="button" class="btn" onclick="closeTxModal()">취소</button>
+                <button type="submit" class="btn btn-primary" id="txSubmit">저장하기</button>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{/js/common.js}"></script>
+    <script th:src="@{/js/tx-modal.js}"></script>
+</th:block>
+
+</body>
+</html>

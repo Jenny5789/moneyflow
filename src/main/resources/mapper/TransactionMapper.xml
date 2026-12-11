@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo2.mapper.TransactionMapper">
+
+    <!-- 여러 쿼리에서 함께 쓰는 SELECT 커럼 (카테고리·결제수단 이름을 JOIN 으로 함께 가져와요) -->
+    <sql id="selectColumns">
+        SELECT t.id, t.user_id, t.category_id, t.payment_method_id, t.type, t.amount,
+        t.transaction_date, t.memo,
+        c.name       AS category_name,
+        c.color_code AS category_color,
+        p.name       AS payment_method_name
+        FROM transactions t
+        LEFT JOIN categories c      ON c.id = t.category_id
+        LEFT JOIN payment_methods p ON p.id = t.payment_method_id
+    </sql>
+
+    <!-- 검색 조건: 값이 있는 조건만 WHERE 에 붙어요 (동적 SQL) -->
+    <sql id="searchWhere">
+        WHERE t.user_id = #{userId}
+        AND t.transaction_date &gt;= #{startDate}
+        AND t.transaction_date &lt; #{endDate}
+        <if test="type != null and type != ''">
+            AND t.type = #{type}
+        </if>
+        <if test="categoryId != null">
+            AND t.category_id = #{categoryId}
+        </if>
+        <if test="paymentMethodId != null">
+            AND t.payment_method_id = #{paymentMethodId}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND t.memo LIKE CONCAT('%', #{keyword}, '%')
+        </if>
+        <!-- TransactionMapper.xml 의 searchWhere : keyword 조건 아래에 추가 -->
+        <if test="date != null">
+            AND t.transaction_date = #{date}
+        </if>
+    </sql>
+
+    <select id="findList" resultType="Transaction">
+        <include refid="selectColumns"/>
+        <include refid="searchWhere"/>
+        ORDER BY t.transaction_date DESC, t.id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM transactions t
+        <include refid="searchWhere"/>
+    </select>
+
+    <select id="findById" resultType="Transaction">
+        <include refid="selectColumns"/>
+        WHERE t.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO transactions (user_id, category_id, payment_method_id, type, amount, transaction_date, memo)
+        VALUES (#{userId}, #{categoryId}, #{paymentMethodId}, #{type}, #{amount}, #{transactionDate}, #{memo})
+    </insert>
+
+    <update id="update">
+        UPDATE transactions
+        SET category_id = #{categoryId},
+        payment_method_id = #{paymentMethodId},
+        type = #{type},
+        amount = #{amount},
+        transaction_date = #{transactionDate},
+        memo = #{memo}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM transactions WHERE id = #{id}
+    </delete>
+
+
+
+</mapper>

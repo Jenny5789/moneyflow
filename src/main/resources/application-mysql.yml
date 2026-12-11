@@ -1,0 +1,12 @@
+# ===== MySQL 프로필 =====
+# 실행 방법: IntelliJ 실행 구성 "MoneyFlow (MySQL)" 선택
+#          (또는 프로그램 인수 --spring.profiles.active=mysql)
+# 먼저 MySQL에 moneyflow 데이터베이스와 계정을 만들어 두세요. → docs/step8-mysql.md
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/demo2?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:demo2}       # 환경 변수 DB_USERNAME 이 없으면 demo2
+    password: ${DB_PASSWORD:demo21234}   # 환경 변수 DB_PASSWORD 가 없으면 demo21234
+  sql:
+    init:
+      platform: mysql      # schema.sql 만 실행 (H2용 샘플 데이터는 넣지 않아요)

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: demo2
+
+  # ===== 공통 설정 (모든 프로필에 적용) =====
+  profiles:
+    default: h2            # 프로필을 지정하지 않으면 H2(메모리 DB)로 실행
+  datasource:
+    url: jdbc:h2:mem:demo2;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always         # 서버가 켜질 때 schema.sql 실행
+      encoding: UTF-8
+      platform: h2         # schema.sql 다음에 data-h2.sql(샘플 데이터)도 실행
+  h2:
+    console:
+      enabled: true        # http://localhost:8080/h2-console
+      path: /h2-console
+  thymeleaf:
+    cache: false           # HTML을 고치고 새로고침만 하면 바로 반영
+  web:
+    resources:
+      cache:
+        period: 0          # JS·CSS도 브라우저가 옛 파일을 쓰지 않고 매번 확인
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml       # SQL을 적은 XML 위치
+  type-aliases-package: com.demo2.domain     # XML에서 클래스 이름만 써도 되게
+  configuration:
+    map-underscore-to-camel-case: true           # transaction_date → transactionDate
+
+logging:
+  level:
+    com.demo2.mapper: debug                  # 실행되는 SQL을 콘솔에 출력

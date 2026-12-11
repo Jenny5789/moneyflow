@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('회원가입')}"></head>
+<body>
+<div class="center-page">
+    <form id="signupForm" class="auth-card">
+        <div class="logo">MoneyFlow</div>
+        <p class="tagline">회원가입</p>
+
+        <div class="form-row">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" required placeholder="user@example.com">
+        </div>
+        <div class="form-row">
+            <label for="password">비밀번호 (8자 이상)</label>
+            <input id="password" name="password" type="password" required minlength="8">
+        </div>
+        <div class="form-row">
+            <label for="passwordConfirm">비밀번호 확인</label>
+            <input id="passwordConfirm" name="passwordConfirm" type="password" required minlength="8">
+        </div>
+        <div class="form-row">
+            <label for="nickname">닉네임</label>
+            <input id="nickname" name="nickname" required maxlength="20">
+        </div>
+        <p id="error" class="error-text"></p>
+
+        <button id="submitBtn" class="btn btn-primary" type="submit">가입하기</button>
+        <p class="switch">이미 계정이 있나요? <a th:href="@{/login}">로그인</a></p>
+    </form>
+</div>
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/signup.js}"></script>
+</body>
+</html>

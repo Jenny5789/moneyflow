@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MoneyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="center-page">
+    <div class="auth-card">
+        <div class="logo">MoneyFlow</div>
+        <p class="tagline">쉽게 기록하고, 한눈에 보고, 미리 아끼는 가계부</p>
+
+        <a class="btn btn-primary" th:href="@{/login}">로그인</a>
+        <p class="switch">처음이신가요? <a th:href="@{/signup}">회원가입</a></p>
+
+        <hr>
+        <p class="muted">데모 계정: demo@moneyflow.com / password1234</p>
+        <p class="muted"><a th:href="@{/h2-console}" target="_blank">H2 콘솔</a>
+            (JDBC URL: jdbc:h2:mem:moneyflow, 사용자: sa)</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo2.mapper.PaymentMethodMapper">
+
+    <select id="findByUserId" resultType="PaymentMethod">
+        SELECT id, user_id, name, type, active
+        FROM payment_methods
+        WHERE user_id = #{userId}
+        <if test="activeOnly">
+            AND active = TRUE
+        </if>
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultType="PaymentMethod">
+        SELECT id, user_id, name, type, active
+        FROM payment_methods
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO payment_methods (user_id, name, type, active)
+        VALUES (#{userId}, #{name}, #{type}, #{active})
+    </insert>
+
+    <!-- 결제수단은 지우지 않고 active 값으로 숨겨요 (과거 거래 기록 보존) -->
+    <update id="update">
+        UPDATE payment_methods
+        SET name = #{name}, type = #{type}, active = #{active}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

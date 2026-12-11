@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo2.mapper.CategoryMapper">
+
+    <!-- <if>: 조건이 맞을 때만 SQL 일부를 붙이는 MyBatis 동적 SQL -->
+    <select id="findByUserId" resultType="Category">
+        SELECT id, user_id, name, type, color_code
+        FROM categories
+        WHERE user_id = #{userId}
+        <if test="type != null and type != ''">
+            AND type = #{type}
+        </if>
+        ORDER BY type, id
+    </select>
+
+    <select id="findById" resultType="Category">
+        SELECT id, user_id, name, type, color_code
+        FROM categories
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO categories (user_id, name, type, color_code)
+        VALUES (#{userId}, #{name}, #{type}, #{colorCode})
+    </insert>
+
+    <update id="update">
+        UPDATE categories
+        SET name = #{name}, type = #{type}, color_code = #{colorCode}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 이 카테고리를 쓰던 거래는 DB의 ON DELETE SET NULL 덕분에 '미분류'가 돼요 -->
+    <delete id="delete">
+        DELETE FROM categories WHERE id = #{id}
+    </delete>
+
+</mapper>

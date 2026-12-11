@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('기초 설정')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<div class="app">
+    <nav th:replace="~{fragments/layout :: sidebar('settings')}"></nav>
+    <main class="content">
+        <div class="page-title"><h2>기초 설정</h2></div>
+
+        <!-- 카테고리 관리 -->
+        <section class="card">
+            <div class="page-title">
+                <h3>카테고리 관리</h3>
+                <div class="seg inline" id="categoryTabs">
+                    <button class="btn btn-sm active" type="button" data-type="EXPENSE">지출</button>
+                    <button class="btn btn-sm" type="button" data-type="INCOME">수입</button>
+                </div>
+            </div>
+            <div id="categoryList"></div>
+            <form id="categoryForm" class="inline" style="margin-top: 14px">
+                <input name="name" placeholder="카테고리 이름" required maxlength="20">
+                <input name="colorCode" type="color" value="#3b82f6" title="색상">
+                <button class="btn btn-primary" type="submit" id="categorySubmit">+ 추가</button>
+                <button class="btn hidden" type="button" id="categoryCancel">취소</button>
+            </form>
+            <p class="muted">카테고리를 삭제해도 기존 거래 내역은 지워지지 않고 '미분류'로 남아요.</p>
+        </section>
+
+        <!-- 결제수단 관리 -->
+        <section class="card">
+            <h3>결제수단 관리</h3>
+            <div id="paymentList"></div>
+            <form id="paymentForm" class="inline" style="margin-top: 14px">
+                <input name="name" placeholder="결제수단 이름" required maxlength="20">
+                <select name="type">
+                    <option value="CASH">현금</option>
+                    <option value="CHECK_CARD">체크카드</option>
+                    <option value="CREDIT_CARD">신용카드</option>
+                    <option value="ACCOUNT">계좌</option>
+                </select>
+                <button class="btn btn-primary" type="submit" id="paymentSubmit">+ 추가</button>
+                <button class="btn hidden" type="button" id="paymentCancel">취소</button>
+            </form>
+            <p class="muted">안 쓰는 결제수단은 지우지 않고 '사용' 체크를 꺼서 숨겨요. (과거 기록 보존)</p>
+        </section>
+
+        <!-- 월별 예산 (상단 바에서 고른 달 기준) -->
+        <section class="card">
+            <h3 id="budgetTitle">월 목표 지출 예산</h3>
+            <form id="budgetForm" class="inline">
+                <input name="targetAmount" inputmode="numeric" placeholder="예) 900,000" required>
+                <span>원</span>
+                <button class="btn btn-primary" type="submit">예산 저장</button>
+            </form>
+            <p class="muted">이미 예산이 있으면 새 금액으로 바뀌어요. 지출이 예산의 80%를 넘으면 대시보드에 '주의'가 표시돼요.</p>
+        </section>
+
+
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+</body>
+</html>

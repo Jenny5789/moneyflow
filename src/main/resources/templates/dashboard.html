@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('대시보드')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<div class="app">
+    <nav th:replace="~{fragments/layout :: sidebar('dashboard')}"></nav>
+    <main class="content">
+        <div class="page-title"><h2>대시보드</h2></div>
+
+        <!-- 이번 달 요약 카드 4개 -->
+        <div class="grid-4">
+            <div class="card kpi">
+                <div class="label">총수입</div>
+                <div class="value income" id="kpiIncome">-</div>
+            </div>
+            <div class="card kpi">
+                <div class="label">총지출</div>
+                <div class="value expense" id="kpiExpense">-</div>
+            </div>
+            <div class="card kpi">
+                <div class="label">순수익</div>
+                <div class="value" id="kpiNet">-</div>
+            </div>
+            <div class="card kpi">
+                <div class="label">월 예산 사용률</div>
+                <div id="kpiBudget">-</div>
+            </div>
+        </div>
+
+        <!-- dashboard.html : '최근 거래' 카드를 아래 grid-2 로 바꾼다 -->
+        <div class="grid-2">
+            <!-- 이번 달 카테고리별 지출 (도넛 차트) -->
+            <div class="card">
+                <h3>카테고리별 지출</h3>
+                <div class="chart-box"><canvas id="expenseChart"></canvas></div>
+            </div>
+
+            <!-- 최근 거래 5건 -->
+            <div class="card">
+                <div class="page-title">
+                    <h3>최근 거래</h3>
+                    <a th:href="@{/transactions}">전체보기 ›</a>
+                </div>
+                <div id="recentList"></div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/charts.js}"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
